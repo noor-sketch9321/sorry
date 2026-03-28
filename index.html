@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maafi — A Gift for You</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f2fd;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+  .page {
+    width: 100%;
+    max-width: 680px;
+    min-height: 100vh;
+    padding: 60px 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .petal {
+    position: fixed;
+    animation: fall linear infinite;
+    pointer-events: none;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg) translateX(0px); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
+  }
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 52px;
+    animation: fade-up 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+  }
+  @keyframes fade-up {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .big-emoji {
+    font-size: 52px;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-4deg) scale(1); }
+    50%       { transform: rotate(4deg) scale(1.08); }
+  }
+  .from-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9b7ec8;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .sorry-card {
+    width: 100%;
+    background: #faf7ff;
+    border: 1px solid #ddd0f5;
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 60px;
+    position: relative;
+    animation: fade-up 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.7s;
+    box-shadow: 0 4px 32px rgba(150, 100, 210, 0.08);
+  }
+  .sorry-card::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 16px solid #faf7ff;
+  }
+  .sorry-note {
+    font-size: 16px;
+    line-height: 2;
+    color: #4a3570;
+    text-align: center;
+    font-style: italic;
+  }
+  .sorry-note .bold {
+    font-style: normal;
+    font-weight: 700;
+    color: #7c4dbe;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 44px;
+    animation: fade-up 1s ease forwards;
+    opacity: 0;
+    animation-delay: 1.3s;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9b8f0, transparent);
+  }
+  .poetry-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #9b7ec8;
+    margin-bottom: 36px;
+    animation: fade-up 1s ease forwards;
+    opacity: 0;
+    animation-delay: 1.5s;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .poetry-card {
+    width: 100%;
+    background: #faf8ff;
+    border: 1px solid #d8ccf0;
+    border-radius: 24px;
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    animation: fade-up 1.2s ease forwards;
+    opacity: 0;
+    animation-delay: 1.7s;
+    box-shadow: 0 6px 40px rgba(140, 100, 210, 0.07);
+  }
+  .corner-tl, .corner-br {
+    position: absolute;
+    font-size: 52px;
+    color: #c9b8f0;
+    opacity: 0.5;
+    line-height: 1;
+    font-family: 'DM Serif Display', serif;
+  }
+  .corner-tl { top: 10px; left: 18px; }
+  .corner-br { bottom: 10px; right: 18px; transform: rotate(180deg); }
+  .stanza { margin-bottom: 32px; }
+  .stanza:last-of-type { margin-bottom: 0; }
+  .sher {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 2.2;
+    color: #3d2b6b;
+    text-align: center;
+    font-style: italic;
+  }
+  .sher .last-line {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 19px;
+    color: #7c4dbe;
+    display: inline-block;
+    margin-top: 6px;
+  }
+  .stanza-divider {
+    text-align: center;
+    color: #c9b8f0;
+    font-size: 20px;
+    letter-spacing: 10px;
+    margin: 24px 0;
+  }
+  .closing {
+    margin-top: 56px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: fade-up 1.2s ease forwards;
+    opacity: 0;
+    animation-delay: 2.4s;
+  }
+  .closing-emoji { font-size: 28px; animation: heartbeat 2s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15%       { transform: scale(1.25); }
+    30%       { transform: scale(1); }
+    45%       { transform: scale(1.15); }
+  }
+  .closing-line {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #7c4dbe;
+  }
+  .closing-sub {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #9b7ec8;
+    text-transform: uppercase;
+  }
+  @media (max-width: 500px) {
+    .page { padding: 40px 20px; }
+    .sorry-card { padding: 28px 22px; }
+    .poetry-card { padding: 36px 22px; }
+    .sher { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<script>
+  const petals = ['🌸','💜','✿','🪻','💫'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.fontSize = (10 + Math.random() * 10) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    document.body.appendChild(p);
+  }
+</script>
+<div class="page">
+  <div class="header">
+    <div class="big-emoji">🌸</div>
+    <div class="from-label">Aapke liye — ek chota sa tohfa</div>
+  </div>
+  <div class="sorry-card">
+    <p class="sorry-note">
+      Yrr, <span class="bold">aapne khud bola tha</span> —<br>
+      <em>"thoda extra force chahiye hota hai toh main kar leti hun."</em><br><br>
+      Isiliye thoda force kar raha tha bas.. 🥺<br><br>
+      Sirf <span class="bold">ek hour</span> hi kiya tha 👉👈<br><br>
+      Ye meri koshish choti si —<br>
+      <span class="bold">ki maan jaaoooo</span> 🌸
+    </p>
+  </div>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span style="font-size:16px; color:#c9b8f0;">✿</span>
+    <div class="divider-line"></div>
+  </div>
+  <div class="poetry-label">— Aapki taareef mein —</div>
+  <div class="poetry-card">
+    <div class="corner-tl">❝</div>
+    <div class="corner-br">❝</div>
+    <div class="stanza">
+      <div class="sher">
+        Use keval khoobsurat kehna<br>
+        toh sabse choti tareef hai <br>
+        uske sapno ki qataar dekhi hai kabhi..
+      </div>
+    </div>
+    <div class="stanza-divider">· · ·</div>
+    <div class="stanza">
+      <div class="sher">
+        Sabke liye kuch na kuch karna hai,<br>
+        nahi hona kisi par nirbhar <br>
+        bijli ka bill bhi use, khud bharna hai.<br><br>
+        Banana hai use ek ghar apna, apno ke liye <br>
+        par sapno mein jagah kahan chori hai<br>
+        usne apne sapno ke liye..
+      </div>
+    </div>
+    <div class="stanza-divider">· · ·</div>
+    <div class="stanza">
+      <div class="sher">
+        Bade aaye use haseen kehne waale <br>
+        asli noor dekha bhi hai kabhi ?<br><br>
+        Aankhon ki wo chamak,<br>
+        kisi kajal se kahan aati hai <br>
+        wo baatein uski,<br>
+        har shringar ko fika kar jaati hai..
+      </div>
+    </div>
+    <div class="stanza">
+      <div class="sher">
+        Kabhi kabhi shaq bhi karti hai khud par <br>
+        par himmat uski kuch aur hi kahaani bataati hai.<br><br>
+        Waise toh bahut samajhdaar hai,<br>
+        par dil abhi bhi bachha hai <br>
+        har pal yahi sochti hai<br>
+        ki mere apno ke liye kya acha hai..
+      </div>
+    </div>
+    <div class="stanza-divider">· · ·</div>
+    <div class="stanza">
+      <div class="sher">
+        Toh sirf khoobsurat kehna <br>
+        yeh toh choti baat hai.<br>
+        Main kiski baat kar raha hun tab se?<br><br>
+        <span class="last-line">Areee yeh toh aap hai. 🌸</span>
+      </div>
+    </div>
+  </div>
+  <div class="closing">
+    <div class="closing-emoji">🥺</div>
+    <div class="closing-line">Sorry, yaar. Sach mein.</div>
+    <div class="closing-sub">Wahi pareshan karne wala dost</div>
+  </div>
+</div>
+</body>
+</html>
